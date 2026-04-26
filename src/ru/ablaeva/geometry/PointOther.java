@@ -1,127 +1,144 @@
 package ru.ablaeva.geometry;
 
+import java.util.Objects;
+
+/**
+ * абстрактный класс точки с цветом и временем создания
+ */
 public abstract class PointOther {
-    protected int x;
-    protected int y;
-    protected int z;
-    protected String color;
-    protected String start_time;
 
-    protected PointOther(int x, String color, String start_time) {
-        this.x = x;
-        this.y = 0;
-        this.z = 0;
-        this.color = color;
-        this.start_time = start_time;
+    protected final int x;
+    protected final int y;
+    protected final int z;
+    protected final String color;
+    protected final String startTime;
+
+    /**
+     * конструктор для одномерной точки
+     *
+     * @param x         координата X
+     * @param color     цвет точки
+     * @param startTime время создания
+     */
+    protected PointOther(final int x, final String color, final String startTime) {
+        this(x, 0, 0, color, startTime);
     }
 
-    protected PointOther(int x, int y, String color, String start_time) {
-        this.x = x;
-        this.y = y;
-        this.z = 0;
-        this.color = color;
-        this.start_time = start_time;
+    /**
+     * конструктор для двумерной точки
+     *
+     * @param x         координата X
+     * @param y         координата Y
+     * @param color     цвет точки
+     * @param startTime время создания
+     */
+    protected PointOther(final int x, final int y, final String color,
+                         final String startTime) {
+        this(x, y, 0, color, startTime);
     }
 
-    protected PointOther(int x, int y, int z, String color, String start_time) {
+    /**
+     * конструктор для трёхмерной точки
+     *
+     * @param x         координата X
+     * @param y         координата Y
+     * @param z         координата Z
+     * @param color     цвет точки
+     * @param startTime время создания
+     */
+    protected PointOther(final int x, final int y, final int z,
+                         final String color, final String startTime) {
         this.x = x;
         this.y = y;
         this.z = z;
         this.color = color;
-        this.start_time = start_time;
+        this.startTime = startTime;
     }
 
-    // Геттеры
-    public int getX() { 
-        return x; 
+    /**
+     * возвращает координату X
+     *
+     * @return координата X
+     */
+    public int getX() {
+        return x;
     }
 
-    public int getY() { 
-        return y; 
+    /**
+     * возвращает координату Y
+     *
+     * @return координата Y
+     */
+    public int getY() {
+        return y;
     }
 
-    public int getZ() { 
-        return z; 
+    /**
+     * возвращает координату Z
+     *
+     * @return координата Z
+     */
+    public int getZ() {
+        return z;
     }
 
-    public String getColor() { 
-        return color; 
+    /**
+     * возвращает цвет точки
+     *
+     * @return цвет
+     */
+    public String getColor() {
+        return color;
     }
 
-    public String getStartTime() { 
-        return start_time; 
+    /**
+     * возвращает время создания
+     *
+     * @return время создания
+     */
+    public String getStartTime() {
+        return startTime;
     }
 
-    // Сеттеры
-    public void setX(int x) { 
-        this.x = x; 
-    }
-
-    public void setY(int y) { 
-        this.y = y; 
-    }
-
-    public void setZ(int z) { 
-        this.z = z; 
-    }
-
-    public void setColor(String color) { 
-        this.color = color; 
-    }
-
-    public void setStartTime(String start_time) { 
-        this.start_time = start_time; 
-    }
-
-    // Абстрактный метод
+    /**
+     * возвращает описание типа точки
+     *
+     * @return текстовое описание
+     */
     public abstract String getDescription();
 
-    // Вложенные классы
-    public static class Point1D extends PointOther {
-        public Point1D(int x, String color, String start_time) {
-            super(x, color, start_time);
+    /**
+     * сравнивает две точки по всем полям
+     *
+     * @param obj объект для сравнения
+     * @return true если все поля совпадают
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
         }
 
-        @Override
-        public String getDescription() {
-            return "Одномерная точка";
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
         }
 
-        @Override
-        public String toString() {
-            return "Точка{" + x + "} цвет: " + color + " время: " + start_time;
-        }
+        final PointOther other = (PointOther) obj;
+
+        return this.x == other.x
+            && this.y == other.y
+            && this.z == other.z
+            && this.color.equals(other.color)
+            && this.startTime.equals(other.startTime);
     }
 
-    public static class Point2D extends PointOther {
-        public Point2D(int x, int y, String color, String start_time) {
-            super(x, y, color, start_time);
-        }
-
-        @Override
-        public String getDescription() {
-            return "Двумерная точка";
-        }
-
-        @Override
-        public String toString() {
-            return "Точка{" + x + "," + y + "} цвет: " + color + " время: " + start_time;
-        }
-    }
-
-    public static class Point3DWithProps extends PointOther {
-        public Point3DWithProps(int x, int y, int z, String color, String start_time) {
-            super(x, y, z, color, start_time);
-        }
-
-        @Override
-        public String getDescription() {
-            return "Трехмерная точка с характеристиками";
-        }
-
-        @Override
-        public String toString() {
-            return "Точка{" + x + "," + y + "," + z + "} цвет: " + color + " время: " + start_time;
-        }
+    /**
+     * возвращает хеш-код точки
+     *
+     * @return хеш-код на основе всех полей
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y, z, color, startTime);
     }
 }

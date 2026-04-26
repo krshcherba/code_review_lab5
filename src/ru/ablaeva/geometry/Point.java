@@ -1,38 +1,82 @@
 package ru.ablaeva.geometry;
 
-public class Point {
-    private int x;
-    private int y;
+import java.util.Objects;
 
-    // создание точки
-    public Point(int x, int y) {
+/**
+ * класс представляет точку на плоскости с целыми координатами
+ */
+public class Point {
+
+    private final int x;
+    private final int y;
+
+    /**
+     * создаёт точку с заданными координатами
+     *
+     * @param x координата X
+     * @param y координата Y
+     */
+    public Point(final int x, final int y) {
         this.x = x;
         this.y = y;
     }
 
-    // получение координаты х
+    /**
+     * возвращает координату X
+     *
+     * @return координата X
+     */
     public int getX() {
         return x;
     }
 
-    // получение координаты y
+    /**
+     * возвращает координату Y
+     *
+     * @return координата Y
+     */
     public int getY() {
         return y;
     }
 
-    // изменение координаты x
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    // изменение координаты y
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    // вывод текствого представления сущности Точка
+    /**
+     * возвращает текстовое представление точки
+     *
+     * @return строка вида "{x, y}"
+     */
     @Override
     public String toString() {
-        return "{" + x + "," + y + "}";
+        return "{" + x + ", " + y + "}";
+    }
+
+    /**
+     * сравнивает две точки на равенство координат
+     *
+     * @param obj объект для сравнения
+     * @return true если координаты совпадают
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        final Point other = (Point) obj;
+
+        return this.x == other.x && this.y == other.y;
+    }
+
+    /**
+     * возвращает хеш-код точки
+     *
+     * @return хеш-код на основе координат
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
     }
 }
